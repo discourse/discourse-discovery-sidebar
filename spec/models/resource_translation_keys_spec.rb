@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-RSpec.describe "Resource translation keys migration" do
-  it "adds missing keys to saved resources without changing their content" do
+RSpec.describe Theme do
+  it "adds missing resource translation keys without changing saved content" do
     directory = File.expand_path("../..", __dir__)
     settings = YAML.safe_load(File.read(File.join(directory, "settings.yml")))
     resources = settings["resources"]
