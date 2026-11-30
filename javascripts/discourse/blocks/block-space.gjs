@@ -122,7 +122,7 @@ export default class BlockSpace extends Component {
         </:content>
         <:footer>
           <a class="block-panel__link" href={{this.allSpacesUrl}}>
-            {{i18n (themePrefix "panel.spaces.all_spaces_link")}}
+            {{i18n (themePrefix "panel.spaces.view_all")}}
           </a>
         </:footer>
       </BlockPanel>

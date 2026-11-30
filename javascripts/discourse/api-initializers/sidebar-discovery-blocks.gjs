@@ -24,7 +24,7 @@ export default apiInitializer((api) => {
           ...scopedEntries(settings.spaces).map((entry) => ({
             block: BlockSpace,
             args: {
-              title: "panel.spaces.all_spaces",
+              title: "panel.spaces.title",
               icon: "compass",
               mobile: false,
               showDescription: true,
@@ -36,7 +36,7 @@ export default apiInitializer((api) => {
           ...defaultEntries(settings.spaces).map((entry) => ({
             block: BlockSpace,
             args: {
-              title: "panel.spaces.all_spaces",
+              title: "panel.spaces.title",
               icon: "compass",
               mobile: false,
               showDescription: true,
@@ -54,7 +54,7 @@ export default apiInitializer((api) => {
             block: BlockEvents,
             args: {
               title: "panel.events.title",
-              recentTitle: "panel.events.recent",
+              titleRecent: "panel.events.title_recent",
               icon: "calendar",
               mobile: false,
               count: 3,
@@ -66,7 +66,7 @@ export default apiInitializer((api) => {
             block: BlockEvents,
             args: {
               title: "panel.events.title",
-              recentTitle: "panel.events.recent",
+              titleRecent: "panel.events.title_recent",
               icon: "calendar",
               mobile: false,
               count: 3,

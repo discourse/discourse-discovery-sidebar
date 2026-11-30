@@ -75,14 +75,14 @@ en:
     load_error: "Could not load this content. Please try again."
     retry: "Retry"
     spaces:
-      all_spaces: "Spaces"
-      all_spaces_link: "All spaces"
+      title: "Spaces"
+      view_all: "All spaces"
       topic_count:
         one: "%{formatted_number} topic"
         other: "%{formatted_number} topics"
     events:
       title: "Upcoming events"
-      recent: "Recent events"
+      title_recent: "Recent events"
       view_all: "All events"
     topics:
       title: "Featured topics"
