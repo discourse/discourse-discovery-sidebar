@@ -251,4 +251,55 @@ RSpec.describe "Discovery sidebar" do
       )
     end
   end
+
+  describe "resources panel" do
+    before do
+      update_setting(
+        :resources,
+        [
+          {
+            "translation_key" => "product",
+            "categories" => [parent_category.id],
+            "links" => [
+              {
+                "translation_key" => "docs",
+                "label" => "Product docs",
+                "description" => "Uses %{placeholder} as typed",
+                "url" => "/docs",
+              },
+            ],
+          },
+        ],
+      )
+    end
+
+    it "shows the saved text as typed" do
+      visit(parent_category.url)
+
+      within("#{sidebar} .block-resources") do
+        expect(page).to have_css(".block-resources__label", text: "Product docs")
+        expect(page).to have_css(
+          ".block-resources__description",
+          text: "Uses %{placeholder} as typed",
+        )
+      end
+    end
+
+    it "shows the translation in the user's language" do
+      SiteSetting.allow_user_locale = true
+      user.update!(locale: "fr")
+      I18n.with_locale(:fr) do
+        theme.update_translation("resources.product.links.docs.label", "Documentation produit")
+        theme.update_translation("resources.product.links.docs.description", "Guides et API")
+      end
+      theme.save!
+
+      visit(parent_category.url)
+
+      within("#{sidebar} .block-resources") do
+        expect(page).to have_css(".block-resources__label", text: "Documentation produit")
+        expect(page).to have_css(".block-resources__description", text: "Guides et API")
+      end
+    end
+  end
 end

@@ -47,15 +47,21 @@ en:
               label: "Leaderboard ID"
               description: "From the gamification admin. Leave empty for the site's default leaderboard."
       resources:
-        description: "The links the resources panel lists. Scope an entry to categories for links per space; an entry without categories applies everywhere else."
+        description: "The links the resources panel lists. Scope an entry to categories for links per space; an entry without categories applies everywhere else. Enter labels and descriptions in English, save, then use Manage translations for other languages."
         schema:
           properties:
+            translation_key:
+              label: "Translation key"
+              description: "A unique lowercase key such as product_docs. Keep it unchanged to keep translations."
             categories:
               label: "Categories"
             links:
               label: "Links"
               schema:
                 properties:
+                  translation_key:
+                    label: "Translation key"
+                    description: "A lowercase key unique within this entry, such as guidelines. Keep it unchanged to keep translations."
                   label:
                     label: "Label"
                   url:

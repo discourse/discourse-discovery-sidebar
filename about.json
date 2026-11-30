@@ -6,7 +6,7 @@
   "license_url": "https://github.com/nolosb/discourse-discovery-sidebar/blob/main/LICENSE",
   "learn_more": "https://meta.discourse.org/t/beginners-guide-to-using-discourse-themes/91966",
   "theme_version": "0.0.1",
-  "minimum_discourse_version": null,
+  "minimum_discourse_version": "2026.11.0-latest.2",
   "maximum_discourse_version": null,
   "assets": {},
   "modifiers": {

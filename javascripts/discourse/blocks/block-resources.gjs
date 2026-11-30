@@ -3,7 +3,7 @@ import { themePrefix } from "virtual:theme";
 import { block } from "discourse/blocks";
 import getURL from "discourse/lib/get-url";
 import dIcon from "discourse/ui-kit/helpers/d-icon";
-import { i18n } from "discourse-i18n";
+import I18n, { i18n } from "discourse-i18n";
 import BlockPanel from "../components/block-panel";
 
 function isExternal(url) {
@@ -16,15 +16,27 @@ function isExternal(url) {
   }
 }
 
-function normalizeLink(link) {
+// Reads translated link text without interpolation, so text an admin typed
+// with %{…} shows as entered. The saved value covers sites where the theme
+// translations leave the object text out.
+function linkText(prefix, link, field) {
+  const translation = I18n.findTranslationWithFallback(
+    themePrefix(`${prefix}.links.${link.translation_key}.${field}`),
+    {}
+  );
+  return (translation ?? link[field])?.trim() || null;
+}
+
+function normalizeLink(prefix, link) {
   const url = link.url?.trim();
-  if (!link.label?.trim() || !url) {
+  const label = linkText(prefix, link, "label");
+  if (!label || !url) {
     return null;
   }
   const external = isExternal(url);
   return {
-    label: link.label.trim(),
-    description: link.description?.trim() || null,
+    label,
+    description: linkText(prefix, link, "description"),
     icon: link.icon?.trim() || null,
     url:
       /^[a-z][a-z\d+.-]*:/i.test(url) || url.startsWith("//")
@@ -35,20 +47,24 @@ function normalizeLink(link) {
 }
 
 // The layout selects the resource links for the current category and passes
-// them here. Link fields follow core's link-list block (label, url, icon,
-// description) so the content transfers to it unchanged.
+// them here, with the translation prefix of their entry. Link fields follow
+// core's link-list block (label, url, icon, description) so the content
+// transfers to it unchanged.
 @block("theme:discovery-sidebar:resources", {
   description: "A titled list of resource links",
   args: {
     title: { type: "string", required: true },
     icon: { type: "string" },
     mobile: { type: "boolean", default: false },
+    translationPrefix: { type: "string", required: true },
     links: { type: "array", default: [] },
   },
 })
 export default class BlockResources extends Component {
   get links() {
-    return (this.args.links ?? []).map(normalizeLink).filter(Boolean);
+    return (this.args.links ?? [])
+      .map((link) => normalizeLink(this.args.translationPrefix, link))
+      .filter(Boolean);
   }
 
   <template>
