@@ -31,7 +31,7 @@ export default apiInitializer((api) => {
               ...scopedEntries(settings.spaces).map((entry) => ({
                 block: BlockSpace,
                 args: {
-                  title: "space.all_spaces",
+                  title: "panel.spaces.all_spaces",
                   icon: "compass",
                   mobile: false,
                   showDescription: true,
@@ -43,7 +43,7 @@ export default apiInitializer((api) => {
               ...defaultEntries(settings.spaces).map((entry) => ({
                 block: BlockSpace,
                 args: {
-                  title: "space.all_spaces",
+                  title: "panel.spaces.all_spaces",
                   icon: "compass",
                   mobile: false,
                   showDescription: true,
@@ -60,8 +60,8 @@ export default apiInitializer((api) => {
               ...scopedEntries(settings.events).map((entry) => ({
                 block: BlockEvents,
                 args: {
-                  title: "events.title",
-                  recentTitle: "events.recent",
+                  title: "panel.events.title",
+                  recentTitle: "panel.events.recent",
                   icon: "calendar",
                   mobile: false,
                   count: 3,
@@ -72,8 +72,8 @@ export default apiInitializer((api) => {
               ...defaultEntries(settings.events).map((entry) => ({
                 block: BlockEvents,
                 args: {
-                  title: "events.title",
-                  recentTitle: "events.recent",
+                  title: "panel.events.title",
+                  recentTitle: "panel.events.recent",
                   icon: "calendar",
                   mobile: false,
                   count: 3,
@@ -89,7 +89,7 @@ export default apiInitializer((api) => {
               ...scopedEntries(settings.topic_lists).map((entry) => ({
                 block: BlockTopics,
                 args: {
-                  title: "topics.title",
+                  title: "panel.topics.title",
                   icon: "comments",
                   mobile: false,
                   count: 5,
@@ -102,7 +102,7 @@ export default apiInitializer((api) => {
               ...defaultEntries(settings.topic_lists).map((entry) => ({
                 block: BlockTopics,
                 args: {
-                  title: "topics.title",
+                  title: "panel.topics.title",
                   icon: "comments",
                   mobile: false,
                   count: 5,
@@ -145,7 +145,7 @@ export default apiInitializer((api) => {
               ...scopedEntries(settings.resources).map((entry) => ({
                 block: BlockResources,
                 args: {
-                  title: "resources.title",
+                  title: "panel.resources.title",
                   icon: "book",
                   mobile: false,
                   links: entry.links,
@@ -155,7 +155,7 @@ export default apiInitializer((api) => {
               ...defaultEntries(settings.resources).map((entry) => ({
                 block: BlockResources,
                 args: {
-                  title: "resources.title",
+                  title: "panel.resources.title",
                   icon: "book",
                   mobile: false,
                   links: entry.links,

@@ -100,7 +100,7 @@ export default class BlockEvents extends Component {
             </:content>
             <:footer>
               <a class="block-panel__link" href={{this.eventsUrl}}>
-                {{i18n (themePrefix "events.view_all")}}
+                {{i18n (themePrefix "panel.events.view_all")}}
               </a>
             </:footer>
           </BlockPanel>

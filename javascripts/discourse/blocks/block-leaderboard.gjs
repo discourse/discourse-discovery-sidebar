@@ -133,12 +133,12 @@ export default class BlockLeaderboard extends Component {
         </:content>
         <:empty>
           <p class="block-leaderboard__empty">
-            {{i18n (themePrefix "leaderboard.empty")}}
+            {{i18n (themePrefix "panel.leaderboard.empty")}}
           </p>
         </:empty>
         <:footer>
           <a class="block-panel__link" href={{this.leaderboardUrl}}>
-            {{i18n (themePrefix "leaderboard.view_all")}}
+            {{i18n (themePrefix "panel.leaderboard.view_all")}}
           </a>
         </:footer>
       </BlockPanel>
