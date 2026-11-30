@@ -38,11 +38,12 @@ RSpec.describe "Discovery sidebar" do
       expect(page).to have_css("#{sidebar} .block-resources")
     end
 
-    it "renders no panel on the categories page" do
+    it "renders the panels on the categories page" do
       visit("/categories")
 
-      expect(page).to have_css(".category-list")
-      expect(page).to have_no_css(".block-panel")
+      expect(page).to have_css("#{sidebar} .block-space.--global")
+      expect(page).to have_css("#{sidebar} .block-topics")
+      expect(page).to have_css("#{sidebar} .block-resources")
     end
   end
 
