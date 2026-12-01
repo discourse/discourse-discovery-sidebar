@@ -287,7 +287,6 @@ RSpec.describe "Discovery sidebar" do
     end
 
     it "shows the translation in the user's language" do
-      SiteSetting.allow_user_locale = true
       user.update!(locale: "fr")
       I18n.with_locale(:fr) do
         theme.update_translation("resources.product.links.docs.label", "Documentation produit")
