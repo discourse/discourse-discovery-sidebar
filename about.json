@@ -1,7 +1,7 @@
 {
   "name": "Discovery Sidebar",
   "component": true,
-  "authors": "nolosb",
+  "authors": "Discourse",
   "about_url": "https://github.com/nolosb/discourse-discovery-sidebar",
   "license_url": "https://github.com/nolosb/discourse-discovery-sidebar/blob/main/LICENSE",
   "learn_more": "https://meta.discourse.org/t/beginners-guide-to-using-discourse-themes/91966",
