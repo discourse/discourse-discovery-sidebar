@@ -16,13 +16,15 @@ Adds a sidebar of panels next to Discourse topic lists, built on the Blocks API.
 
 Each panel setting holds one entry per place the panel appears. An entry scoped to categories replaces the unscoped entry there; an unscoped entry is the fallback everywhere else. Remove all entries to turn a panel off.
 
+Resource link titles and descriptions are translatable. Each resources entry and link has a `translation_key`; keep it unchanged to keep its translations, and use **Manage translations** in the setting editor for other languages.
+
 `sidebar_position` is `aside` (full height, next to the navbar and list) or `below-navbar` (next to the list only).
 
 ## Conditions
 
 The panels render only:
 
-- on topic lists, not on `/categories`
+- on topic lists and `/categories`
 - on larger screens
 - when their data exists: Events needs the Events plugin, Leaderboard the Gamification plugin
 

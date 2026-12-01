@@ -134,12 +134,12 @@ export default class BlockTopics extends Component {
       </:content>
       <:empty>
         <p class="block-topics__empty">
-          {{i18n (themePrefix "topics.empty")}}
+          {{i18n (themePrefix "panel.topics.empty")}}
         </p>
       </:empty>
       <:footer>
         <a class="block-panel__link" href={{this.viewAllUrl}}>
-          {{i18n (themePrefix "topics.view_all")}}
+          {{i18n (themePrefix "panel.topics.view_all")}}
         </a>
       </:footer>
     </BlockPanel>

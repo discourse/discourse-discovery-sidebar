@@ -13,7 +13,7 @@ import { fetchEvents } from "../lib/events";
 // The layout selects the events entry for the current category and passes
 // its events category here. Without one the events come from the whole
 // site. With no upcoming events it shows the most recent past ones under
-// @recentTitle. The data loads before the panel exists: nothing renders
+// @titleRecent. The data loads before the panel exists: nothing renders
 // while loading or when there are no events at all, so an empty panel never
 // flashes, and the panel disappears for good when the events plugin is
 // missing.
@@ -21,7 +21,7 @@ import { fetchEvents } from "../lib/events";
   description: "Upcoming post events of a category",
   args: {
     title: { type: "string", required: true },
-    recentTitle: { type: "string", required: true },
+    titleRecent: { type: "string", required: true },
     icon: { type: "string" },
     mobile: { type: "boolean", default: false },
     categoryId: { type: "number", integer: true, min: 1 },
@@ -33,7 +33,7 @@ export default class BlockEvents extends Component {
   @tracked retryCount = 0;
 
   titleFor = (data) =>
-    i18n(themePrefix(data.recent ? this.args.recentTitle : this.args.title));
+    i18n(themePrefix(data.recent ? this.args.titleRecent : this.args.title));
 
   @bind
   retry() {
@@ -100,7 +100,7 @@ export default class BlockEvents extends Component {
             </:content>
             <:footer>
               <a class="block-panel__link" href={{this.eventsUrl}}>
-                {{i18n (themePrefix "events.view_all")}}
+                {{i18n (themePrefix "panel.events.view_all")}}
               </a>
             </:footer>
           </BlockPanel>
