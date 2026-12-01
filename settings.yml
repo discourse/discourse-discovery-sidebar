@@ -95,7 +95,7 @@ leaderboards:
 
 # Which links the resources block lists. An entry scoped to categories applies
 # on those categories and their subcategories; an unscoped entry everywhere else.
-# Labels and descriptions are translatable; each entry and link needs a stable
+# Titles and descriptions are translatable; each entry and link needs a stable
 # translation_key.
 resources:
   type: objects
@@ -103,17 +103,17 @@ resources:
     - translation_key: default
       links:
         - translation_key: guidelines
-          label: "Community guidelines"
+          title: "Community guidelines"
           url: "/guidelines"
           icon: "circle-check"
           description: "How we treat each other here"
         - translation_key: badges
-          label: "Badges"
+          title: "Badges"
           url: "/badges"
           icon: "certificate"
           description: "What you can earn by taking part"
         - translation_key: about
-          label: "About this site"
+          title: "About this site"
           url: "/about"
           icon: "circle-info"
           description: "Key stats and how to get in touch"
@@ -130,12 +130,12 @@ resources:
         type: objects
         schema:
           name: link
-          identifier: label
+          identifier: title
           properties:
             translation_key:
               type: string
               required: true
-            label:
+            title:
               type: string
               required: true
               translatable: true

@@ -264,7 +264,7 @@ RSpec.describe "Discovery sidebar" do
             "links" => [
               {
                 "translation_key" => "docs",
-                "label" => "Product docs",
+                "title" => "Product docs",
                 "description" => "Uses %{placeholder} as typed",
                 "url" => "/docs",
               },
@@ -289,7 +289,7 @@ RSpec.describe "Discovery sidebar" do
     it "shows the translation in the user's language" do
       user.update!(locale: "fr")
       I18n.with_locale(:fr) do
-        theme.update_translation("resources.product.links.docs.label", "Documentation produit")
+        theme.update_translation("resources.product.links.docs.title", "Documentation produit")
         theme.update_translation("resources.product.links.docs.description", "Guides et API")
       end
       theme.save!

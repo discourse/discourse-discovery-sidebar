@@ -29,13 +29,13 @@ function linkText(prefix, link, field) {
 
 function normalizeLink(prefix, link) {
   const url = link.url?.trim();
-  const label = linkText(prefix, link, "label");
-  if (!label || !url) {
+  const title = linkText(prefix, link, "title");
+  if (!title || !url) {
     return null;
   }
   const external = isExternal(url);
   return {
-    label,
+    title,
     description: linkText(prefix, link, "description"),
     icon: link.icon?.trim() || null,
     url:
@@ -48,8 +48,9 @@ function normalizeLink(prefix, link) {
 
 // The layout selects the resource links for the current category and passes
 // them here, with the translation prefix of their entry. Link fields follow
-// core's link-list block (label, url, icon, description) so the content
-// transfers to it unchanged.
+// core's link-list block (url, icon, description), except title, which
+// link-list calls label: a nested label field would clash with the admin label
+// of the links collection in the theme locale file.
 @block("theme:discovery-sidebar:resources", {
   description: "A titled list of resource links",
   args: {
@@ -91,7 +92,7 @@ export default class BlockResources extends Component {
                       }}</span>
                   {{/if}}
                   <span class="block-resources__text">
-                    <span class="block-resources__label">{{link.label}}</span>
+                    <span class="block-resources__label">{{link.title}}</span>
                     {{#if link.description}}
                       <span
                         class="block-resources__description"

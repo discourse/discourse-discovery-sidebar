@@ -47,7 +47,7 @@ en:
               label: "Leaderboard ID"
               description: "From the gamification admin. Leave empty for the site's default leaderboard."
       resources:
-        description: "The links the resources panel lists. Scope an entry to categories for links per space; an entry without categories applies everywhere else. Enter labels and descriptions in English, save, then use Manage translations for other languages."
+        description: "The links the resources panel lists. Scope an entry to categories for links per space; an entry without categories applies everywhere else. Enter titles and descriptions in English, save, then use Manage translations for other languages."
         schema:
           properties:
             translation_key:
@@ -57,20 +57,18 @@ en:
               label: "Categories"
             links:
               label: "Links"
-              schema:
-                properties:
-                  translation_key:
-                    label: "Translation key"
-                    description: "A lowercase key unique within this entry, such as guidelines. Keep it unchanged to keep translations."
-                  label:
-                    label: "Label"
-                  url:
-                    label: "URL"
-                    description: "Absolute, or a path on this site such as /guidelines."
-                  icon:
-                    label: "Icon"
-                  description:
-                    label: "Description"
+              translation_key:
+                label: "Translation key"
+                description: "A lowercase key unique within this entry, such as guidelines. Keep it unchanged to keep translations."
+              title:
+                label: "Title"
+              url:
+                label: "URL"
+                description: "Absolute, or a path on this site such as /guidelines."
+              icon:
+                label: "Icon"
+              description:
+                label: "Description"
   panel:
     load_error: "Could not load this content. Please try again."
     retry: "Retry"
