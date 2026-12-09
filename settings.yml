@@ -8,7 +8,8 @@ sidebar_position:
 # Where the space block appears and where its "All spaces" link goes. An entry
 # scoped to categories applies on those categories and their subcategories;
 # the unscoped entry everywhere else. With no unscoped entry the block only
-# shows on the scoped categories.
+# shows on the scoped categories. On /categories the whole sidebar shows only
+# when the unscoped entry links there.
 spaces:
   type: objects
   default:

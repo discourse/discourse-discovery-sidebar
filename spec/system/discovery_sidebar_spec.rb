@@ -38,7 +38,15 @@ RSpec.describe "Discovery sidebar" do
       expect(page).to have_css("#{sidebar} .block-resources")
     end
 
-    it "renders the panels on the categories page" do
+    it "renders the panels on the categories page only when the space panel links there" do
+      visit("/categories")
+
+      expect(page).to have_css(".category-list")
+      expect(page).to have_no_css("#{sidebar} .block-space")
+      expect(page).to have_no_css("#{sidebar} .block-topics")
+      expect(page).to have_no_css("#{sidebar} .block-resources")
+
+      update_setting(:spaces, [{ "all_spaces_url" => "/categories" }])
       visit("/categories")
 
       expect(page).to have_css("#{sidebar} .block-space.--global")

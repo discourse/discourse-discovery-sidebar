@@ -24,7 +24,7 @@ Resource link titles and descriptions are translatable. Each resources entry and
 
 The panels render only:
 
-- on topic lists and `/categories`
+- on topic lists, and on `/categories` only when the unscoped `spaces` entry links there
 - on larger screens
 - when their data exists: Events needs the Events plugin, Leaderboard the Gamification plugin
 

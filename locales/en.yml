@@ -15,7 +15,7 @@ en:
               label: "Categories"
             all_spaces_url:
               label: "All spaces link"
-              description: "The page the panel’s “All spaces” link opens."
+              description: "The page the panel’s “All spaces” link opens. The sidebar shows on the categories page only when this is /categories."
       events:
         description: "Where the events panel appears and where its events come from. Scope an entry to categories for events per space; an entry without categories applies everywhere else."
         schema:
