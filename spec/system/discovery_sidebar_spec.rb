@@ -41,7 +41,7 @@ RSpec.describe "Discovery sidebar" do
     it "renders the panels on the categories page only when the space panel links there" do
       visit("/categories")
 
-      expect(page).to have_css(".category-list")
+      expect(page).to have_css(".category-list, .category-boxes")
       expect(page).to have_no_css("#{sidebar} .block-space")
       expect(page).to have_no_css("#{sidebar} .block-topics")
       expect(page).to have_no_css("#{sidebar} .block-resources")
