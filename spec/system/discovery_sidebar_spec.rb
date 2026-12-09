@@ -38,11 +38,20 @@ RSpec.describe "Discovery sidebar" do
       expect(page).to have_css("#{sidebar} .block-resources")
     end
 
-    it "renders no panel on the categories page" do
+    it "renders the panels on the categories page only when the space panel links there" do
       visit("/categories")
 
-      expect(page).to have_css(".category-list")
-      expect(page).to have_no_css(".block-panel")
+      expect(page).to have_css(".category-list, .category-boxes")
+      expect(page).to have_no_css("#{sidebar} .block-space")
+      expect(page).to have_no_css("#{sidebar} .block-topics")
+      expect(page).to have_no_css("#{sidebar} .block-resources")
+
+      update_setting(:spaces, [{ "all_spaces_url" => "/categories" }])
+      visit("/categories")
+
+      expect(page).to have_css("#{sidebar} .block-space.--global")
+      expect(page).to have_css("#{sidebar} .block-topics")
+      expect(page).to have_css("#{sidebar} .block-resources")
     end
   end
 
@@ -249,6 +258,56 @@ RSpec.describe "Discovery sidebar" do
       expect(page).to have_css(
         "#{sidebar} .block-topics .block-panel__link[href='/c/#{parent_category.slug}/#{parent_category.id}/l/latest?order=likes']",
       )
+    end
+  end
+
+  describe "resources panel" do
+    before do
+      update_setting(
+        :resources,
+        [
+          {
+            "translation_key" => "product",
+            "categories" => [parent_category.id],
+            "links" => [
+              {
+                "translation_key" => "docs",
+                "title" => "Product docs",
+                "description" => "Uses %{placeholder} as typed",
+                "url" => "/docs",
+              },
+            ],
+          },
+        ],
+      )
+    end
+
+    it "shows the saved text as typed" do
+      visit(parent_category.url)
+
+      within("#{sidebar} .block-resources") do
+        expect(page).to have_css(".block-resources__label", text: "Product docs")
+        expect(page).to have_css(
+          ".block-resources__description",
+          text: "Uses %{placeholder} as typed",
+        )
+      end
+    end
+
+    it "shows the translation in the user's language" do
+      user.update!(locale: "fr")
+      I18n.with_locale(:fr) do
+        theme.update_translation("resources.product.links.docs.title", "Documentation produit")
+        theme.update_translation("resources.product.links.docs.description", "Guides et API")
+      end
+      theme.save!
+
+      visit(parent_category.url)
+
+      within("#{sidebar} .block-resources") do
+        expect(page).to have_css(".block-resources__label", text: "Documentation produit")
+        expect(page).to have_css(".block-resources__description", text: "Guides et API")
+      end
     end
   end
 end

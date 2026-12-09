@@ -108,7 +108,7 @@ export default class BlockSpace extends Component {
                     {{#if @showTopicCounts}}
                       <span class="block-space__count">
                         {{i18n
-                          (themePrefix "space.topic_count")
+                          (themePrefix "panel.spaces.topic_count")
                           count=subcategory.topic_count
                           formatted_number=(number subcategory.topic_count)
                         }}
@@ -122,7 +122,7 @@ export default class BlockSpace extends Component {
         </:content>
         <:footer>
           <a class="block-panel__link" href={{this.allSpacesUrl}}>
-            {{i18n (themePrefix "space.all_spaces_link")}}
+            {{i18n (themePrefix "panel.spaces.view_all")}}
           </a>
         </:footer>
       </BlockPanel>
@@ -145,7 +145,7 @@ export default class BlockSpace extends Component {
                   {{#if @showTopicCounts}}
                     <span class="block-space__count">
                       {{i18n
-                        (themePrefix "space.topic_count")
+                        (themePrefix "panel.spaces.topic_count")
                         count=category.totalTopicCount
                         formatted_number=(number category.totalTopicCount)
                       }}

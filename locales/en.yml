@@ -15,7 +15,7 @@ en:
               label: "Categories"
             all_spaces_url:
               label: "All spaces link"
-              description: "The page the panel’s “All spaces” link opens."
+              description: "The page the panel’s “All spaces” link opens. The sidebar shows on the categories page only when this is /categories."
       events:
         description: "Where the events panel appears and where its events come from. Scope an entry to categories for events per space; an entry without categories applies everywhere else."
         schema:
@@ -47,43 +47,47 @@ en:
               label: "Leaderboard ID"
               description: "From the gamification admin. Leave empty for the site's default leaderboard."
       resources:
-        description: "The links the resources panel lists. Scope an entry to categories for links per space; an entry without categories applies everywhere else."
+        description: "The links the resources panel lists. Scope an entry to categories for links per space; an entry without categories applies everywhere else. Enter titles and descriptions in English, save, then use Manage translations for other languages."
         schema:
           properties:
+            translation_key:
+              label: "Translation key"
+              description: "A unique lowercase key such as product_docs. Keep it unchanged to keep translations."
             categories:
               label: "Categories"
             links:
               label: "Links"
-              schema:
-                properties:
-                  label:
-                    label: "Label"
-                  url:
-                    label: "URL"
-                    description: "Absolute, or a path on this site such as /guidelines."
-                  icon:
-                    label: "Icon"
-                  description:
-                    label: "Description"
-  space:
-    all_spaces: "Spaces"
-    all_spaces_link: "All spaces"
-    topic_count:
-      one: "%{formatted_number} topic"
-      other: "%{formatted_number} topics"
+              translation_key:
+                label: "Translation key"
+                description: "A lowercase key unique within this entry, such as guidelines. Keep it unchanged to keep translations."
+              title:
+                label: "Title"
+              url:
+                label: "URL"
+                description: "Absolute, or a path on this site such as /guidelines."
+              icon:
+                label: "Icon"
+              description:
+                label: "Description"
   panel:
     load_error: "Could not load this content. Please try again."
     retry: "Retry"
-  events:
-    title: "Upcoming events"
-    recent: "Recent events"
-    view_all: "All events"
-  topics:
-    title: "Featured topics"
-    empty: "No topics yet"
-    view_all: "View all"
-  resources:
-    title: "Resources"
-  leaderboard:
-    view_all: "View leaderboard"
-    empty: "No scores yet"
+    spaces:
+      title: "Spaces"
+      view_all: "All spaces"
+      topic_count:
+        one: "%{formatted_number} topic"
+        other: "%{formatted_number} topics"
+    events:
+      title: "Upcoming events"
+      title_recent: "Recent events"
+      view_all: "All events"
+    topics:
+      title: "Featured topics"
+      empty: "No topics yet"
+      view_all: "View all"
+    resources:
+      title: "Resources"
+    leaderboard:
+      view_all: "View leaderboard"
+      empty: "No scores yet"

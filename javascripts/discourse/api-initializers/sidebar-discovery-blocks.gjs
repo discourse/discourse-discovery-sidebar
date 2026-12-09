@@ -15,14 +15,19 @@ import {
 } from "../lib/category-scoped-layout";
 
 export default apiInitializer((api) => {
+  // The categories page already lists every category, so the sidebar shows
+  // there only when the "All spaces" link points to it.
+  const showOnCategoriesPage =
+    defaultEntries(settings.spaces)[0]?.all_spaces_url === "/categories";
+
   api.renderBlocks(
     "sidebar-discovery",
     withoutEmptyContainers([
       {
         block: BlockGroup,
-        conditions: {
-          not: { type: "route", urls: ["/categories", "/categories/**"] },
-        },
+        conditions: showOnCategoriesPage
+          ? undefined
+          : { not: { type: "route", urls: ["/categories"] } },
         children: [
           {
             block: BlockHead,
@@ -31,7 +36,7 @@ export default apiInitializer((api) => {
               ...scopedEntries(settings.spaces).map((entry) => ({
                 block: BlockSpace,
                 args: {
-                  title: "space.all_spaces",
+                  title: "panel.spaces.title",
                   icon: "compass",
                   mobile: false,
                   showDescription: true,
@@ -43,7 +48,7 @@ export default apiInitializer((api) => {
               ...defaultEntries(settings.spaces).map((entry) => ({
                 block: BlockSpace,
                 args: {
-                  title: "space.all_spaces",
+                  title: "panel.spaces.title",
                   icon: "compass",
                   mobile: false,
                   showDescription: true,
@@ -60,8 +65,8 @@ export default apiInitializer((api) => {
               ...scopedEntries(settings.events).map((entry) => ({
                 block: BlockEvents,
                 args: {
-                  title: "events.title",
-                  recentTitle: "events.recent",
+                  title: "panel.events.title",
+                  titleRecent: "panel.events.title_recent",
                   icon: "calendar",
                   mobile: false,
                   count: 3,
@@ -72,8 +77,8 @@ export default apiInitializer((api) => {
               ...defaultEntries(settings.events).map((entry) => ({
                 block: BlockEvents,
                 args: {
-                  title: "events.title",
-                  recentTitle: "events.recent",
+                  title: "panel.events.title",
+                  titleRecent: "panel.events.title_recent",
                   icon: "calendar",
                   mobile: false,
                   count: 3,
@@ -89,7 +94,7 @@ export default apiInitializer((api) => {
               ...scopedEntries(settings.topic_lists).map((entry) => ({
                 block: BlockTopics,
                 args: {
-                  title: "topics.title",
+                  title: "panel.topics.title",
                   icon: "comments",
                   mobile: false,
                   count: 5,
@@ -102,7 +107,7 @@ export default apiInitializer((api) => {
               ...defaultEntries(settings.topic_lists).map((entry) => ({
                 block: BlockTopics,
                 args: {
-                  title: "topics.title",
+                  title: "panel.topics.title",
                   icon: "comments",
                   mobile: false,
                   count: 5,
@@ -145,9 +150,10 @@ export default apiInitializer((api) => {
               ...scopedEntries(settings.resources).map((entry) => ({
                 block: BlockResources,
                 args: {
-                  title: "resources.title",
+                  title: "panel.resources.title",
                   icon: "book",
                   mobile: false,
+                  translationPrefix: `resources.${entry.translation_key}`,
                   links: entry.links,
                 },
                 conditions: categoryScope(entry.categories),
@@ -155,9 +161,10 @@ export default apiInitializer((api) => {
               ...defaultEntries(settings.resources).map((entry) => ({
                 block: BlockResources,
                 args: {
-                  title: "resources.title",
+                  title: "panel.resources.title",
                   icon: "book",
                   mobile: false,
+                  translationPrefix: `resources.${entry.translation_key}`,
                   links: entry.links,
                 },
               })),
